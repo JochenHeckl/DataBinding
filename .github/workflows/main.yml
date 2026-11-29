@@ -30,7 +30,7 @@ jobs:
     steps:
       # Checkout
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           lfs: false
 
@@ -44,7 +44,7 @@ jobs:
 
       # Test
       - name: run tests
-        uses: game-ci/unity-test-runner@v4
+        uses: game-ci/unity-test-runner@v4.4.0
         id: testRun
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
