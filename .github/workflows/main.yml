@@ -57,7 +57,7 @@ jobs:
 
       # Upload artifacts
       - name: upload artifacts
-      - uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         if: always() && steps.testRun.outputs.artifactsPath != ''
         with:
           name: Test results for ${{ matrix.unityVersion }}-${{ matrix.os }}-${{ matrix.testMode }}
