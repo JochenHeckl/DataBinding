@@ -12,9 +12,10 @@ jobs:
     strategy:
       matrix:
         unityVersion:
-          - 6000.4.0f1
-          - 6000.3.7f1
-          - 2023.2.22f1
+          - 7000.0.0a22
+          - 6000.6.11f1
+          - 6000.3.29f1
+          - 6000.0.86f1
         os:
           - ubuntu-latest
           # - windows-latest
