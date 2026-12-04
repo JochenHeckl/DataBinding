@@ -1,35 +1,32 @@
 name: Actions
 
-on: [push, pull_request, workflow_dispatch] 
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   run_test:
     name: Run Tests
 
     permissions:
+      contents: read
       checks: write
 
     strategy:
+      fail-fast: false
+      max-parallel: 1
       matrix:
         unityVersion:
-          - 6000.4.0f1
-          - 6000.3.7f1
-          - 2023.2.22f1
+          # - 7000.0.0a23
+          # - 6000.6.12f1
+          - 6000.0.82f1
         os:
           - ubuntu-latest
-          # - windows-latest
-        projectPath:
-          - ./
-        testMode:
-          - playmode
-          # - editmode
-    
+
     runs-on: ${{ matrix.os }}
 
     steps:
       # Checkout
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           lfs: false
 
@@ -43,7 +40,7 @@ jobs:
 
       # Test
       - name: run tests
-        uses: game-ci/unity-test-runner@v4
+        uses: game-ci/unity-test-runner@v4.4.0
         id: testRun
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -51,16 +48,17 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           packageMode: true
-          projectPath: ${{ matrix.projectPath }}
-          testMode: ${{ matrix.testMode }}
-          artifactsPath: ${{ matrix.unityVersion }}-${{ matrix.os }}-${{ matrix.testMode }}-artifacts
-          checkName: ${{ matrix.unityVersion }}-${{ matrix.os }}-${{ matrix.testMode }} Test Results
+          cliVersion: v0.1.76
+          artifactsPath: ${{ matrix.unityVersion }}-${{ matrix.os }}-artifacts
+          checkName: ${{ matrix.unityVersion }}-${{ matrix.os }} Test Results
           unityVersion: ${{ matrix.unityVersion }}
           githubToken: ${{ secrets.GITHUB_TOKEN }}
 
       # Upload artifacts
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: upload artifacts
+        uses: actions/upload-artifact@v4
+        if: always() && steps.testRun.outputs.artifactsPath != ''
         with:
           name: Test results for ${{ matrix.unityVersion }}-${{ matrix.os }}-${{ matrix.testMode }}
           path: ${{ steps.testRun.outputs.artifactsPath }}
+          if-no-files-found: warn

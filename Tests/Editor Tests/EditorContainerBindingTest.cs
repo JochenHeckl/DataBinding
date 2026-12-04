@@ -15,17 +15,21 @@ namespace JH.DataBinding.Editor.Tests
       public IEnumerable<ItemDataSource> Items { get; set; }
     }
 
+    class ItemView : View { }
+
+    class ContainerView : View { }
+
     [UnityTest]
     public IEnumerator PreoccupiedContainerWithOneItem_WhenDatasourceWithTwoItemsAssigned_HasTwoChildrenInNextFrame()
     {
       var elementTemplate = new GameObject("Element Template");
-      var elementTemplateView = elementTemplate.AddComponent<View>();
+      var elementTemplateView = elementTemplate.AddComponent<ItemView>();
 
       var container = new GameObject("Container");
-      var containerView = container.AddComponent<View>();
+      var containerView = container.AddComponent<ContainerView>();
 
       var initialItem = new GameObject("Initial Item");
-      initialItem.AddComponent<View>();
+      initialItem.AddComponent<ItemView>();
       initialItem.transform.SetParent(container.transform);
 
       containerView.containerPropertyBindings = new ContainerPropertyBinding[]
