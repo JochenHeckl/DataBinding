@@ -18,6 +18,10 @@ namespace JH.DataBinding.Tests
       public IEnumerable<TestElementTemplateDataSource> Positions { get; set; }
     }
 
+    class TestElementTemplateView : View { }
+
+    class TestContainerBindingsView : View { }
+
     [UnityTest]
     public IEnumerator TestContainerBindings()
     {
@@ -31,10 +35,10 @@ namespace JH.DataBinding.Tests
       };
 
       var elementTemplateGameObject = new GameObject("ElementTemplate");
-      var elementTemplateView = elementTemplateGameObject.AddComponent<View>();
+      var elementTemplateView = elementTemplateGameObject.AddComponent<TestElementTemplateView>();
 
       var containerGameObject = new GameObject("ContainerTestObject");
-      var containerView = containerGameObject.AddComponent<View>();
+      var containerView = containerGameObject.AddComponent<TestContainerBindingsView>();
 
       containerView.containerPropertyBindings = new ContainerPropertyBinding[]
       {
@@ -72,13 +76,13 @@ namespace JH.DataBinding.Tests
     public IEnumerator PreoccupiedContainerWithOneItem_WhenDatasourceWithTwoItemsAssigned_HasTwoChildrenInNextFrame()
     {
       var elementTemplate = new GameObject("Element Template");
-      var elementTemplateView = elementTemplate.AddComponent<View>();
+      var elementTemplateView = elementTemplate.AddComponent<TestElementTemplateView>();
 
       var container = new GameObject("Container");
-      var containerView = container.AddComponent<View>();
+      var containerView = container.AddComponent<TestContainerBindingsView>();
 
       var initialItem = new GameObject("Initial Item");
-      initialItem.AddComponent<View>();
+      initialItem.AddComponent<TestElementTemplateView>();
       initialItem.transform.SetParent(container.transform);
 
       containerView.containerPropertyBindings = new ContainerPropertyBinding[]
