@@ -86,8 +86,8 @@ namespace JH.DataBinding
         var boundInstances = (
           (
             dataSourcePropertyAccessors.InvokeGetAccessChain(dataSource)
-            as IEnumerable<INotifyDataSourceChanged>
-          ) ?? Array.Empty<INotifyDataSourceChanged>()
+            as IEnumerable<INotifyDataSourceDataChanged>
+          ) ?? Array.Empty<INotifyDataSourceDataChanged>()
         ).ToArray();
 
         AddMissingChildren(boundInstances.Length);

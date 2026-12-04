@@ -18,7 +18,7 @@ namespace JH.DataBinding
     public ContainerPropertyBinding[] containerPropertyBindings =
       Array.Empty<ContainerPropertyBinding>();
 
-    private INotifyDataSourceChanged dataSource;
+    private INotifyDataSourceDataChanged dataSource;
 
     public virtual void OnEnable()
     {
@@ -34,7 +34,7 @@ namespace JH.DataBinding
       }
     }
 
-    public INotifyDataSourceChanged DataSource
+    public INotifyDataSourceDataChanged DataSource
     {
       get
       {
@@ -68,28 +68,28 @@ namespace JH.DataBinding
           return;
         }
 
-        var oldDataSource = DataSource as INotifyDataSourceChanged;
+        var oldDataSource = DataSource;
 
         if (oldDataSource != null)
         {
-          oldDataSource.DataSourceChanged -= OnDataSourceChanged;
+          oldDataSource.DataSourceDataChanged -= HandleDataSourceDataChanged;
         }
 
         dataSource = value;
         BindBindingDataSources(dataSource);
 
-        var newDataSource = DataSource as INotifyDataSourceChanged;
+        var newDataSource = DataSource;
 
         if (newDataSource != null)
         {
-          newDataSource.DataSourceChanged += OnDataSourceChanged;
+          newDataSource.DataSourceDataChanged += HandleDataSourceDataChanged;
         }
 
         UpdateBindings();
       }
     }
 
-    private void OnDataSourceChanged()
+    private void HandleDataSourceDataChanged()
     {
       UpdateBindings();
     }
