@@ -15,8 +15,8 @@ jobs:
       max-parallel: 1
       matrix:
         unityVersion:
-          # - 7000.0.0a22
-          - 6000.6.12f1
+          # - 7000.0.0a23
+          # - 6000.6.12f1
           - 6000.0.82f1
         os:
           - ubuntu-latest
