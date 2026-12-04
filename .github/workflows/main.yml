@@ -1,6 +1,6 @@
 name: Actions
 
-on: [push, pull_request, workflow_dispatch] 
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   run_test:
@@ -16,12 +16,11 @@ jobs:
       matrix:
         unityVersion:
           # - 7000.0.0a22
-          # - 6000.6.11f1
-          # - 6000.3.f1
+          - 6000.6.12f1
           - 6000.0.82f1
         os:
           - ubuntu-latest
-    
+
     runs-on: ${{ matrix.os }}
 
     steps:
